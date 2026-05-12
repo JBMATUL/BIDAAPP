@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseBox — Query & Suggestion Inbox</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="card">
+        <header class="card__header">
+          <p class="eyebrow">Community Feedback</p>
+          <h1>Share a Query or Suggestion</h1>
+          <p class="subtext">Drop your thoughts in seconds. Your latest entries are saved locally.</p>
+        </header>
+
+        <form id="feedback-form" class="form" novalidate>
+          <div class="field-row">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" maxlength="60" placeholder="Jane Doe" required />
+          </div>
+
+          <div class="field-row">
+            <label for="type">Type</label>
+            <select id="type" name="type" required>
+              <option value="query">Query</option>
+              <option value="suggestion">Suggestion</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              maxlength="400"
+              placeholder="What would you like us to know?"
+              required
+            ></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="submit">Submit</button>
+            <p id="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="card card--history">
+        <header class="card__header history-header">
+          <h2>Recent submissions</h2>
+          <button id="clear-btn" class="ghost" type="button">Clear all</button>
+        </header>
+        <ul id="history" class="history"></ul>
+      </section>
+    </main>
+
+    <template id="history-item-template">
+      <li class="history-item">
+        <div class="history-item__meta">
+          <strong data-field="name"></strong>
+          <span data-field="type"></span>
+        </div>
+        <p data-field="message"></p>
+        <time data-field="time"></time>
+      </li>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
